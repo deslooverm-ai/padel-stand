@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Padel Stand</title>
+<meta name="theme-color" content="#1747c9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Padel">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07122a);--card:light-dark(#f2f5fc,#0f1d3d);--ink:light-dark(#0b1b3a,#eaf0ff);--mut:light-dark(#56638a,#9aaad0);--line:light-dark(#dbe2f3,#22345e);--court:#1747c9;--court2:#0f338f;--ball:#d9f53b;--bad:#d23a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:24px;margin:0 0 12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+button,input,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.btn.pri{background:var(--court);border-color:var(--court);color:#fff}
+.btn.pri:disabled{opacity:.45;cursor:default}
+.mut{color:var(--mut)}.small{font-size:14px}
+.view{display:none;padding:22px 0 48px}.view.on{display:block}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--court);color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;display:none;z-index:9;max-width:90vw}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--court);color:#fff;padding-top:max(18px,env(safe-area-inset-top,0px))}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px}
+header h1{font-size:34px;margin:0;font-weight:800}
+.ballico{width:30px;height:30px;border-radius:50%;background:var(--ball);box-shadow:inset -5px -5px 0 rgba(0,0,0,.12);position:relative;flex:none}
+.ballico::after{content:"";position:absolute;inset:4px;border:2px solid #fff;border-radius:50%;clip-path:inset(0 50% 0 0)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#cfdcff;text-decoration:none;font-weight:600;padding:10px 14px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a.on{color:#fff;border-color:var(--ball)}
+#conn{font-size:13px;color:#cfdcff;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#logout{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font-size:13px;padding:4px 0;display:none}
+#login{display:none;padding:28px 0 48px}
+#login form{display:grid;gap:12px;max-width:340px}
+#login input{max-width:none}
+#loginErr{color:var(--bad);font-weight:600;min-height:1.5em}
+body.out main,body.out nav{display:none}
+body.out #login{display:block}
+</style>
+<header><div class="wrap">
+  <div class="top"><div style="display:flex;gap:12px;align-items:center"><span class="ballico"></span><h1>Padel Stand</h1></div><div id="conn"><span id="connTxt">Verbinden…</span><button id="logout">Uitloggen</button></div></div>
+  <nav id="nav"><a href="#stand">Stand</a><a href="#invoeren">Invoeren</a><a href="#historie">Historie</a><a href="#spelers">Spelers</a><a href="#uitleg">Uitleg</a></nav>
+</div></header>
+
+<section id="login" class="wrap">
+  <h2>Inloggen</h2>
+  <p class="mut" id="loginInfo">Log in met het e-mailadres en wachtwoord dat je van de beheerder hebt gekregen. Je blijft daarna ingelogd op dit toestel.</p>
+  <form id="loginForm">
+    <label class="lbl" for="lEmail">E-mailadres</label><input type="email" id="lEmail" autocomplete="username" required>
+    <label class="lbl" for="lPass">Wachtwoord</label><input type="password" id="lPass" autocomplete="current-password" required>
+    <button class="btn pri" id="lBtn">Inloggen</button>
+    <div id="loginErr"></div>
+  </form>
+</section>
+
+<style>
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rank li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px}
+.rank li:first-child{background:var(--court);color:#fff}
+.rank li:first-child .mut{color:#cfdcff}
+.pos{font:800 22px Archivo,sans-serif;text-align:center}
+.pname{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.big{font:800 30px Archivo,sans-serif;text-align:right;white-space:nowrap}
+.sub{grid-column:2/4;font-size:14px}
+.tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ball) 70%,transparent);color:#1a2600}
+.fig{position:relative;min-height:260px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--mut)}
+.empty{background:var(--card);border-radius:14px;padding:22px;text-align:center}
+</style>
+<main class="wrap">
+<section class="view" id="v-stand">
+  <div class="meta"><div id="summary" class="mut small"></div>
+    <div class="seg" id="sortSeg"><button data-s="rating" class="on">Rating</button><button data-s="pct">Game %</button></div></div>
+  <ol class="rank" id="rank"></ol>
+  <h2 style="margin-top:30px">Rating per avond</h2>
+  <div class="fig" id="fig"><svg id="chart"></svg></div>
+  <p class="mut small" id="legend"></p>
+</section>
+
+<style>
+.field{margin-bottom:18px}
+.field>label,.lbl{display:block;font-weight:600;margin-bottom:6px}
+input[type=date],input[type=text],input[type=email],input[type=password]{min-height:44px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);width:100%;max-width:320px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.chip.A{background:var(--court);border-color:var(--court);color:#fff}
+.chip.B{background:var(--ball);border-color:var(--ball);color:#1a2600}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:14px 0 18px}
+.team{border-radius:14px;padding:12px 14px;min-height:96px}
+.team.A{background:var(--court);color:#fff}
+.team.B{background:var(--ball);color:#1a2600}
+.team .tn{font-size:13px;font-weight:600;opacity:.8}
+.team .pl{font-weight:700;font-size:17px}
+.team .sc{font:800 40px Archivo,sans-serif;margin-top:4px}
+.vs{align-self:center;font:800 18px Archivo,sans-serif;color:var(--mut)}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step{display:flex;align-items:center;gap:8px}
+.step .btn{width:44px;padding:0;font-size:20px}
+.steps{display:flex;gap:24px;flex-wrap:wrap}
+.hint{background:var(--card);border-left:4px solid var(--ball);border-radius:10px;padding:12px 14px;margin-top:16px;display:none}
+</style>
+<section class="view" id="v-invoeren">
+  <h2>Nieuw potje</h2>
+  <div class="field"><label for="fDate">Datum</label><input type="date" id="fDate"></div>
+  <div class="field"><span class="lbl">Vorm</span>
+    <div class="seg" id="fmtSeg"><button data-f="mini" class="on">Tot 2 games (met 5)</button><button data-f="set">Set (met 4)</button></div></div>
+  <div class="field"><span class="lbl">Spelers <span class="mut small">tik: blauw → geel → uit</span></span><div class="chips" id="chips"></div></div>
+  <div class="teams"><div class="team A"><div class="tn">Team blauw</div><div class="pl" id="tA">–</div><div class="sc" id="sA">0</div></div>
+    <div class="vs">vs</div>
+    <div class="team B"><div class="tn">Team geel</div><div class="pl" id="tB">–</div><div class="sc" id="sB">0</div></div></div>
+  <div class="field" id="scoreMini"><span class="lbl">Uitslag (games)</span><div class="quick" id="quick"></div></div>
+  <div class="field" id="scoreSet" style="display:none"><span class="lbl">Games in de set</span>
+    <div class="steps"><div class="step"><span class="mut">Blauw</span><button class="btn" data-st="A-">−</button><button class="btn" data-st="A+">+</button></div>
+    <div class="step"><span class="mut">Geel</span><button class="btn" data-st="B-">−</button><button class="btn" data-st="B+">+</button></div></div></div>
+  <button class="btn pri" id="save" disabled>Opslaan</button> <span class="mut small" id="saveWhy"></span>
+  <div class="hint" id="hint"></div>
+</section>
+
+<style>
+.day{margin-bottom:22px}
+.day h3{font:800 18px Archivo,sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.m .r{text-align:right}
+.m .s{font:800 20px Archivo,sans-serif;white-space:nowrap}
+.m .w{font-weight:700}
+.del{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mut);font-size:14px}
+.del.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
+</style>
+<section class="view" id="v-historie"><h2>Historie</h2><div id="hist"></div></section>
+
+<style>
+.prow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.prow input{flex:1 1 160px}
+.addrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.addrow input{flex:1 1 180px}
+</style>
+<section class="view" id="v-spelers"><h2>Spelers</h2>
+  <form class="addrow" id="addForm"><input type="text" id="newName" placeholder="Naam" maxlength="30" autocomplete="off"><button class="btn pri">Toevoegen</button></form>
+  <div id="plist"></div>
+  <p class="mut small">Inactieve spelers verdwijnen uit het invoerscherm, hun resultaten blijven meetellen.</p>
+</section>
+
+<style>
+.uit p,.uit li{max-width:62ch}
+.uit h3{font:800 18px Archivo,sans-serif;margin:22px 0 6px}
+</style>
+<section class="view uit" id="v-uitleg"><h2>Hoe de stand werkt</h2>
+  <p><b>Waarom geen totaalpunten?</b> Wie vaker komt, speelt meer games en zou bij een optelsom vanzelf bovenaan staan. Daarom telt hier niet hoeveel je wint, maar hoe goed je presteert.</p>
+  <h3>De eenheid is een game</h3>
+  <p>Een potje "tot 2" van 2–1 en een set van 6–4 tellen allebei per game. Zo wegen beide spelvormen eerlijk mee: een set met tien games telt zwaarder dan een kort potje van twee of drie games.</p>
+  <h3>Rating (de hoofdstand)</h3>
+  <p>Iedereen begint op 1000. Per potje voorspelt de app hoeveel games elk duo zou moeten winnen, op basis van het gemiddelde rating van beide spelers. Doe je het beter dan verwacht, dan stijg je; slechter, dan daal je. Wat het ene duo wint, verliest het andere.</p>
+  <ul><li>Winnen van sterke tegenstanders levert meer op dan van zwakke.</li>
+  <li>Met een sterke partner wordt meer van je verwacht, dus je wint minder punten.</li>
+  <li>Niet komen kost niets en levert niets op: je rating blijft gewoon staan.</li></ul>
+  <p class="mut small">Formule: verwacht = 1 / (1 + 10^((R tegen − R eigen)/400)); verschil = 12 × (gewonnen games − verwacht × totaal games).</p>
+  <h3>Game %</h3>
+  <p>Gewonnen games gedeeld door gespeelde games. Simpel en ook eerlijk voor wie minder komt, maar het houdt geen rekening met tegenstanders of partners.</p>
+  <h3>Voorlopig</h3>
+  <p>Wie nog geen 12 games heeft gespeeld krijgt het label "voorlopig": na een paar potjes zegt een rating nog weinig.</p>
+  <h3>Rotatie met vijf</h3>
+  <p>Na elk potje "tot 2" stelt de app de volgende ronde voor: de wachtende speler komt erin, wie het langst achter elkaar speelt gaat eruit, en de duo's worden zo gekozen dat je zo min mogelijk met dezelfde partner speelt. Je kunt het voorstel gewoon aanpassen.</p>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const K=12, PROV=12, COLORS=['#e4572e','#17a6a3','#e0a800','#8b5cf6','#2e86ab','#5d9e2f','#d63384','#6c757d'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const CFG=window.PADEL_CONFIG||{};
+const sb=(CFG.url&&CFG.key&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key):null;
+let db=null, players=[], matches=[];
+const fromRow=r=>({id:r.id,date:r.date,fmt:r.fmt,a:[r.a1,r.a2],b:[r.b1,r.b2],ga:r.ga,gb:r.gb,ts:Date.parse(r.created_at)||0});
+const st={sort:'rating',fmt:'mini',sel:{},gA:0,gB:0,confirm:null};
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+const pById=id=>players.find(p=>p.id===id);
+const pname=id=>pById(id)?.name||'?';
+const pcolor=id=>{const p=pById(id);return p?COLORS[(p.n||0)%COLORS.length]:'#888'};
+
+/* ---------- stats ---------- */
+function compute(){
+  const R={},S={};
+  const init=id=>{if(!(id in R)){R[id]=1000;S[id]={gw:0,gl:0,mw:0,ml:0,nights:new Set(),part:{}}}};
+  const ms=[...matches].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0));
+  const dates=[...new Set(ms.map(m=>m.date))];
+  const hist=[];
+  ms.forEach((m,i)=>{
+    [...m.a,...m.b].forEach(init);
+    const ra=(R[m.a[0]]+R[m.a[1]])/2, rb=(R[m.b[0]]+R[m.b[1]])/2, n=m.ga+m.gb;
+    const E=1/(1+10**((rb-ra)/400)), d=K*(m.ga-E*n);
+    m.a.forEach(p=>R[p]+=d); m.b.forEach(p=>R[p]-=d); m.delta=d;
+    const side=(team,gw,gl)=>team.forEach((p,j)=>{const s=S[p];s.gw+=gw;s.gl+=gl;if(gw>gl)s.mw++;else if(gl>gw)s.ml++;s.nights.add(m.date);
+      const q=team[1-j];s.part[q]=s.part[q]||{w:0,l:0};s.part[q].w+=gw;s.part[q].l+=gl});
+    side(m.a,m.ga,m.gb); side(m.b,m.gb,m.ga);
+    if(i===ms.length-1||ms[i+1].date!==m.date)hist.push({date:m.date,r:{...R}});
+  });
+  return {R,S,dates,hist,ms};
+}
+
+/* ---------- render: stand ---------- */
+function renderStand(c){
+  const ids=Object.keys(c.R).filter(id=>pById(id));
+  $('summary').textContent=c.ms.length?`${c.ms.length} potjes · ${c.dates.length} avonden · laatst ${fmtDate(c.dates[c.dates.length-1])}`:'';
+  if(!ids.length){$('rank').innerHTML=`<li class="empty" style="display:block">${players.length?'Nog geen potjes. Ga naar <a href="#invoeren">Invoeren</a> om de eerste uitslag vast te leggen.':'Begin bij <a href="#spelers">Spelers</a> en voeg jullie vijf namen toe.'}</li>`;$('fig').style.display='none';$('legend').textContent='';return}
+  const pct=id=>{const s=c.S[id];return s.gw+s.gl?s.gw/(s.gw+s.gl):0};
+  ids.sort((a,b)=>st.sort==='rating'?c.R[b]-c.R[a]:pct(b)-pct(a));
+  $('rank').innerHTML=ids.map((id,i)=>{const s=c.S[id],g=s.gw+s.gl;
+    let best='';const pe=Object.entries(s.part).filter(([q,v])=>v.w+v.l>=4&&pById(q)).sort((x,y)=>y[1].w/(y[1].w+y[1].l)-x[1].w/(x[1].w+x[1].l))[0];
+    if(pe)best=` · beste maatje ${esc(pname(pe[0]))}`;
+    const big=st.sort==='rating'?Math.round(c.R[id]):Math.round(pct(id)*100)+'%';
+    const other=st.sort==='rating'?Math.round(pct(id)*100)+'% games':'rating '+Math.round(c.R[id]);
+    return `<li><div class="pos">${i+1}</div><div class="pname"><span class="dot" style="background:${pcolor(id)}"></span>${esc(pname(id))}${g<PROV?'<span class="tag">voorlopig</span>':''}</div><div class="big num">${big}</div>
+      <div class="sub mut">${s.gw}–${s.gl} games · ${other} · ${s.nights.size}/${c.dates.length} avonden${best}</div></li>`}).join('');
+  $('fig').style.display='';
+  drawChart(c);
+}
+let lastC=null;
+function drawChart(c){
+  lastC=c;const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  if(c.hist.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">De lijnen verschijnen na de tweede avond.</text>`;$('legend').textContent='';return}
+  const ids=Object.keys(c.R).filter(id=>pById(id));
+  let lo=Infinity,hi=-Infinity;c.hist.forEach(h=>ids.forEach(id=>{if(id in h.r){lo=Math.min(lo,h.r[id]);hi=Math.max(hi,h.r[id])}}));
+  lo=Math.floor(Math.min(lo,1000)/25)*25-25;hi=Math.ceil(Math.max(hi,1000)/25)*25+25;
+  const ml=44,mr=W<520?16:80,mt=12,mb=28,n=c.hist.length;
+  const x=i=>ml+(W-ml-mr)*i/(n-1),y=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo));
+  const step=(hi-lo)>200?50:25;let g='';
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v===1000?'stroke-width="2"':''}/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const every=Math.ceil(n/(W<520?4:8));
+  c.hist.forEach((h,i)=>{if(i%every===0||i===n-1){const [yy,mm,dd]=h.date.split('-');g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${+dd}/${+mm}</text>`}});
+  ids.forEach(id=>{const pts=c.hist.map((h,i)=>id in h.r?[x(i),y(h.r[id])]:null).filter(Boolean);if(!pts.length)return;
+    g+=`<polyline fill="none" stroke="${pcolor(id)}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    const L=pts[pts.length-1];g+=`<circle cx="${L[0]}" cy="${L[1]}" r="4.5" fill="${pcolor(id)}"/>`;
+    if(W>=520)g+=`<text x="${L[0]+8}" y="${L[1]+4}" style="fill:${pcolor(id)};font-weight:700">${esc(pname(id).slice(0,9))}</text>`});
+  s.innerHTML=g;
+  $('legend').innerHTML=W<520?ids.map(id=>`<span style="white-space:nowrap"><span class="dot" style="display:inline-block;background:${pcolor(id)}"></span> ${esc(pname(id))}</span>`).join(' &nbsp; '):'Dikke lijn = startwaarde 1000.';
+}
+const ro=new ResizeObserver(()=>lastC&&drawChart(lastC));ro.observe($('fig'));
+
+/* ---------- render: invoeren ---------- */
+const team=t=>Object.keys(st.sel).filter(k=>st.sel[k]===t);
+function renderForm(){
+  const act=players.filter(p=>p.active!==false||st.sel[p.id]).sort((a,b)=>(a.n||0)-(b.n||0));
+  $('chips').innerHTML=act.length?act.map(p=>`<button class="chip ${st.sel[p.id]||''}" data-p="${esc(p.id)}">${esc(p.name)}</button>`).join(''):'<span class="mut">Voeg eerst spelers toe bij <a href="#spelers">Spelers</a>.</span>';
+  const A=team('A'),B=team('B');
+  $('tA').textContent=A.map(pname).join(' & ')||'–';$('tB').textContent=B.map(pname).join(' & ')||'–';
+  $('sA').textContent=st.gA;$('sB').textContent=st.gB;
+  $('scoreMini').style.display=st.fmt==='mini'?'':'none';$('scoreSet').style.display=st.fmt==='set'?'':'none';
+  const q=[[2,0],[2,1],[1,2],[0,2]];
+  $('quick').innerHTML=q.map(([a,b])=>`<button class="btn ${st.gA===a&&st.gB===b?'on':''}" data-q="${a}-${b}">${a}–${b}</button>`).join('');
+  let why='';if(A.length!==2||B.length!==2)why='Kies 2 spelers per team';else if(st.gA+st.gB===0)why='Vul de uitslag in';else if(!db)why='Niet verbonden';
+  $('save').disabled=!!why;$('saveWhy').textContent=why;
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p,cur=st.sel[id];
+  const order=[undefined,'A','B'];let i=order.indexOf(cur);
+  for(let k=0;k<3;k++){i=(i+1)%3;const t=order[i];if(!t||team(t).length<2){if(t)st.sel[id]=t;else delete st.sel[id];break}}
+  renderForm()});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;[st.gA,st.gB]=b.dataset.q.split('-').map(Number);renderForm()});
+$('scoreSet').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const [t,op]=[b.dataset.st[0],b.dataset.st[1]];
+  const k='g'+t;st[k]=Math.max(0,Math.min(7,st[k]+(op==='+'?1:-1)));renderForm()});
+$('fmtSeg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;st.fmt=b.dataset.f;st.gA=st.gB=0;
+  [...$('fmtSeg').children].forEach(x=>x.classList.toggle('on',x===b));renderForm()});
+$('sortSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sort=b.dataset.s;
+  [...$('sortSeg').children].forEach(x=>x.classList.toggle('on',x===b));render()});
+
+function suggest(date){
+  const ms=matches.filter(m=>m.date===date&&m.fmt==='mini').sort((a,b)=>(a.ts||0)-(b.ts||0));
+  if(!ms.length)return null;const last=ms[ms.length-1],four=[...last.a,...last.b];
+  const present=[...new Set(ms.flatMap(m=>[...m.a,...m.b]))];let waiting=present.filter(p=>!four.includes(p));
+  if(!waiting.length)waiting=players.filter(p=>p.active!==false&&!four.includes(p.id)).map(p=>p.id);
+  if(waiting.length!==1)return null;
+  const streak=p=>{let n=0;for(let i=ms.length-1;i>=0&&[...ms[i].a,...ms[i].b].includes(p);i--)n++;return n};
+  const played=p=>ms.filter(m=>[...m.a,...m.b].includes(p)).length;
+  const out=[...four].sort((a,b)=>streak(b)-streak(a)||played(b)-played(a)||Math.random()-.5)[0];
+  const nw=[...four.filter(p=>p!==out),waiting[0]];
+  const tog=(p,q)=>ms.filter(m=>(m.a.includes(p)&&m.a.includes(q))||(m.b.includes(p)&&m.b.includes(q))).length;
+  const opts=[[[nw[0],nw[1]],[nw[2],nw[3]]],[[nw[0],nw[2]],[nw[1],nw[3]]],[[nw[0],nw[3]],[nw[1],nw[2]]]];
+  opts.sort((x,y)=>tog(...x[0])+tog(...x[1])-tog(...y[0])-tog(...y[1])||Math.random()-.5);
+  return {out,inn:waiting[0],a:opts[0][0],b:opts[0][1]};
+}
+$('save').addEventListener('click',async()=>{
+  const A=team('A'),B=team('B');const date=$('fDate').value||today();
+  $('save').disabled=true;
+  try{const {data,error}=await sb.from('matches').insert({date,fmt:st.fmt,a1:A[0],a2:A[1],b1:B[0],b2:B[1],ga:st.gA,gb:st.gB}).select().single();
+    if(error)throw error;const m=fromRow(data);toast('Opgeslagen');
+    if(!matches.some(x=>x.id===m.id))matches.push(m);
+    st.gA=st.gB=0;
+    const h=$('hint');h.style.display='none';
+    if(st.fmt==='mini'){const s=suggest(date);if(s){st.sel={};s.a.forEach(p=>st.sel[p]='A');s.b.forEach(p=>st.sel[p]='B');
+      h.textContent=`Volgende ronde: ${pname(s.out)} eruit, ${pname(s.inn)} erin. Teams staan klaar, pas gerust aan.`;h.style.display='block'}}
+    render();
+  }catch(err){toast('Opslaan mislukt: '+(err?.message||'onbekende fout'));renderForm()}
+});
+
+/* ---------- render: historie ---------- */
+function renderHist(c){
+  if(!c.ms.length){$('hist').innerHTML='<div class="empty">Nog niets gespeeld.</div>';return}
+  const by={};c.ms.forEach(m=>(by[m.date]=by[m.date]||[]).push(m));
+  $('hist').innerHTML=Object.keys(by).sort().reverse().map(d=>`<div class="day"><h3><span>${esc(fmtDate(d))}</span><span class="mut small">${by[d].length} potjes</span></h3>`+
+    by[d].slice().reverse().map(m=>{const wa=m.ga>m.gb,wb=m.gb>m.ga;return `<div class="m"><div class="${wa?'w':''}">${m.a.map(p=>esc(pname(p))).join(' & ')}</div>
+      <div class="s num">${m.ga}–${m.gb}</div><div class="r ${wb?'w':''}">${m.b.map(p=>esc(pname(p))).join(' & ')}</div>
+      <button class="del ${st.confirm===m.id?'sure':''}" data-d="${esc(m.id)}">${st.confirm===m.id?'Zeker?':'Wis'}</button></div>`}).join('')+'</div>').join('');
+}
+$('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-d]');if(!b)return;const id=b.dataset.d;
+  if(st.confirm!==id){st.confirm=id;render();setTimeout(()=>{if(st.confirm===id){st.confirm=null;render()}},4000);return}
+  st.confirm=null;try{const {error}=await sb.from('matches').delete().eq('id',id);if(error)throw error;matches=matches.filter(m=>m.id!==id);toast('Verwijderd');render()}catch(err){toast('Verwijderen mislukt')}});
+
+/* ---------- render: spelers ---------- */
+function renderPlayers(){
+  const ps=[...players].sort((a,b)=>(a.n||0)-(b.n||0));
+  $('plist').innerHTML=ps.length?ps.map(p=>`<div class="prow"><span class="dot" style="background:${pcolor(p.id)}"></span><input type="text" value="${esc(p.name)}" data-r="${esc(p.id)}" maxlength="30" aria-label="Naam">
+    <button class="btn" data-t="${esc(p.id)}">${p.active===false?'Activeren':'Inactief maken'}</button></div>`).join(''):'<div class="empty">Nog geen spelers.</div>';
+}
+$('addForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('newName').value.trim();if(!name||!db)return;
+  if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Die naam bestaat al');return}
+  const n=players.reduce((m,p)=>Math.max(m,(p.n??-1)+1),0);
+  try{const {data,error}=await sb.from('players').insert({name,active:true,n}).select().single();if(error)throw error;
+    $('newName').value='';if(!pById(data.id))players.push(data);render()}catch(err){toast('Toevoegen mislukt')}});
+$('plist').addEventListener('change',async e=>{const i=e.target.closest('[data-r]');if(!i)return;const p=pById(i.dataset.r),name=i.value.trim();
+  if(!p||!name||name===p.name)return;try{const {error}=await sb.from('players').update({name}).eq('id',p.id);if(error)throw error;p.name=name;render();toast('Naam aangepast')}catch(err){toast('Opslaan mislukt')}});
+$('plist').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const p=pById(b.dataset.t);if(!p)return;
+  try{const active=p.active===false;const {error}=await sb.from('players').update({active}).eq('id',p.id);if(error)throw error;p.active=active;render()}catch(err){toast('Opslaan mislukt')}});
+
+/* ---------- routing + boot ---------- */
+const VIEWS=['stand','invoeren','historie','spelers','uitleg'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'stand';
+  VIEWS.forEach(n=>$('v-'+n).classList.toggle('on',n===v));
+  [...$('nav').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(v==='stand'&&lastC)requestAnimationFrame(()=>drawChart(lastC))}
+window.addEventListener('hashchange',route);
+function render(){const c=compute();renderStand(c);renderForm();renderHist(c);renderPlayers();}
+$('fDate').value=today();route();render();
+
+const conn=t=>$('connTxt').textContent=t;
+async function load(){
+  if(!db)return;
+  try{const [p,m]=await Promise.all([sb.from('players').select('*'),sb.from('matches').select('*')]);
+    if(p.error||m.error)throw (p.error||m.error);
+    players=p.data;matches=m.data.map(fromRow);conn('Live gedeeld');render();
+  }catch(err){conn('Fout bij laden')}
+}
+let chan=null,lt=null;
+function signedIn(session){
+  db=sb;document.body.classList.remove('out');$('logout').style.display='block';
+  conn(session.user?.email||'Ingelogd');load();
+  if(!chan)chan=sb.channel('padel').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(lt);lt=setTimeout(load,300)}).subscribe();
+}
+function signedOut(){
+  db=null;players=[];matches=[];document.body.classList.add('out');$('logout').style.display='none';conn('');
+  if(chan){sb.removeChannel(chan);chan=null}render();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+$('logout').addEventListener('click',()=>sb.auth.signOut());
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginErr').textContent='';$('lBtn').disabled=true;
+  const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+  $('lBtn').disabled=false;if(error)$('loginErr').textContent='Inloggen mislukt. Controleer e-mailadres en wachtwoord.'});
+if(!sb){document.body.classList.add('out');$('loginForm').style.display='none';
+  $('loginInfo').textContent=window.supabase?'De app is nog niet gekoppeld aan de database: vul config.js in.':'De app kan de database-bibliotheek niet laden. Controleer je internetverbinding.';conn('')}
+else{
+  sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{session?(db||signedIn(session)):(db&&signedOut())},0)});
+  sb.auth.getSession().then(({data})=>{data.session?(db||signedIn(data.session)):signedOut()});
+}
+}
+</script>
+</body></html>
