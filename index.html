@@ -58,17 +58,17 @@ button,input{font:inherit;color:inherit}
 #login .card{max-width:400px;margin:0 auto;padding:24px}
 #login form{display:grid;gap:10px;margin-top:8px}
 .lbl{display:block;font-weight:600;font-size:14px}
-input[type=date],input[type=text],input[type=email],input[type=password]{min-height:48px;font-size:16px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);width:100%}
+input[type=date],input[type=text],select{min-height:48px;font-size:16px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);width:100%}
+select{appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235d6a8c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;font-weight:600}
 #loginErr{color:var(--down);font-weight:600;min-height:1.5em;font-size:14px}
 body.out main,body.out .tabs{display:none}
 body.out #login{display:block}
 </style>
 <section id="login" class="wrap"><div class="card">
   <h2>Inloggen</h2>
-  <p class="mut small" id="loginInfo">Log in met het e-mailadres en wachtwoord dat je van de beheerder hebt gekregen. Je blijft daarna ingelogd op dit toestel.</p>
+  <p class="mut small" id="loginInfo">Kies je naam. Je blijft daarna ingelogd op dit toestel.</p>
   <form id="loginForm">
-    <label class="lbl" for="lEmail">E-mailadres</label><input type="email" id="lEmail" autocomplete="username" required>
-    <label class="lbl" for="lPass">Wachtwoord</label><input type="password" id="lPass" autocomplete="current-password" required>
+    <label class="lbl" for="lUser">Wie ben je?</label><select id="lUser" required><option value="">Kies je naam…</option></select>
     <button class="btn pri" id="lBtn" style="margin-top:8px">Inloggen</button>
     <div id="loginErr"></div>
   </form>
@@ -242,6 +242,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtDate=(s,o={weekday:'long',day:'numeric',month:'long'})=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('nl-NL',o)};
+const USERS=['Maurice','Jordy','Danley','Leon','Tim'], PASS='Padelapp0180!', DOMAIN='@padelapp.local';
 const CFG=window.PADEL_CONFIG||{};
 const sb=(CFG.url&&CFG.key&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key):null;
 let db=null, players=[], matches=[];
@@ -282,7 +283,7 @@ const pct=(c,id)=>{const s=c.S[id];return s.gw+s.gl?s.gw/(s.gw+s.gl):0};
 /* ---------- stand ---------- */
 function renderStand(c){
   const ids=Object.keys(c.R).filter(id=>pById(id));
-  $('sub').textContent=c.ms.length?`${c.ms.length} potjes · ${c.dates.length} ${c.dates.length===1?'avond':'avonden'} · laatst ${fmtDate(c.dates[c.dates.length-1],{weekday:'short',day:'numeric',month:'short'})}`:'Nog geen potjes gespeeld';
+  $('sub').textContent=!db?'':c.ms.length?`${c.ms.length} potjes · ${c.dates.length} ${c.dates.length===1?'avond':'avonden'} · laatst ${fmtDate(c.dates[c.dates.length-1],{weekday:'short',day:'numeric',month:'short'})}`:'Nog geen potjes gespeeld';
   const has=ids.length>0;['podWrap','recWrap','chartWrap'].forEach(k=>$(k).style.display=has?'':'none');
   if(!has){$('rank').innerHTML=`<li class="empty" style="display:block">${players.length?'Nog geen potjes. Tik op <b>+</b> om de eerste uitslag vast te leggen.':'Begin bij <a href="#spelers">Spelers</a> en voeg jullie namen toe.'}</li>`;return}
   ids.sort((a,b)=>st.sort==='rating'?c.R[b]-c.R[a]:pct(c,b)-pct(c,a));
@@ -446,7 +447,7 @@ async function load(){
 let chan=null,lt=null;
 function signedIn(session){
   db=sb;document.body.classList.remove('out');$('logout').style.display='inline-block';
-  conn((session.user?.email||'').split('@')[0]);load();
+  const u=(session.user?.email||'').split('@')[0];conn(u.charAt(0).toUpperCase()+u.slice(1));load();
   if(!chan)chan=sb.channel('padel').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(lt);lt=setTimeout(load,300)}).subscribe();
 }
 function signedOut(){
@@ -456,8 +457,10 @@ function signedOut(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 $('logout').addEventListener('click',()=>sb.auth.signOut());
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginErr').textContent='';$('lBtn').disabled=true;
-  const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
-  $('lBtn').disabled=false;if(error)$('loginErr').textContent='Inloggen mislukt. Controleer e-mailadres en wachtwoord.'});
+  const name=$('lUser').value;if(!name){$('lBtn').disabled=false;return}
+  const {error}=await sb.auth.signInWithPassword({email:name.toLowerCase()+DOMAIN,password:PASS});
+  $('lBtn').disabled=false;if(error)$('loginErr').textContent='Inloggen mislukt. Probeer het nog een keer.'});
+$('lUser').insertAdjacentHTML('beforeend',USERS.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''));
 if(!sb){document.body.classList.add('out');$('loginForm').style.display='none';
   $('loginInfo').textContent=window.supabase?'De app is nog niet gekoppeld aan de database: vul config.js in.':'De app kan de database-bibliotheek niet laden. Controleer je internetverbinding.';conn('')}
 else{
