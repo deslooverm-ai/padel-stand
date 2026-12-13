@@ -184,8 +184,16 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut)}
 .m .s{font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap;background:var(--bg);border-radius:10px;padding:2px 10px}
 .del{min-height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mut);font-size:13px}
 .del.sure{background:var(--down);color:#fff;border-color:var(--down)}
+.log{padding:4px 16px}
+.le{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.le:first-child{border-top:0}
+.le .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.ic.add{background:var(--up)}.ic.del{background:var(--down)}.ic.upd{background:#d69a00}
+.le .t{font-size:15px}
+.le .w{font-size:13px;color:var(--mut)}
+.rs{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--court);background:none;color:var(--court);cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
 </style>
-<section class="view" id="v-historie"><div class="wrap" style="padding-top:18px"><h2>Historie</h2><div id="hist"></div></div></section>
+<section class="view" id="v-historie"><div class="wrap" style="padding-top:18px"><div class="hd" style="margin-top:0"><h2>Historie</h2><div class="seg" id="histSeg"><button data-h="pot" class="on">Potjes</button><button data-h="log">Logboek</button></div></div><div id="hist"></div><div id="logv" style="display:none"><div class="card log" id="log"></div><p class="mut small">Het logboek wordt door de database zelf bijgehouden en kan niet worden aangepast. Je ziet de laatste 200 wijzigingen.</p></div></div></section>
 
 <style>
 .prow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -245,9 +253,9 @@ const fmtDate=(s,o={weekday:'long',day:'numeric',month:'long'})=>{const [y,m,d]=
 const USERS=['Maurice','Jordy','Danley','Leon','Tim'], PASS='Padelapp0180!', DOMAIN='@padelapp.local';
 const CFG=window.PADEL_CONFIG||{};
 const sb=(CFG.url&&CFG.key&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key):null;
-let db=null, players=[], matches=[];
+let db=null, players=[], matches=[], logs=[], logOk=true;
 const fromRow=r=>({id:r.id,date:r.date,fmt:r.fmt,a:[r.a1,r.a2],b:[r.b1,r.b2],ga:r.ga,gb:r.gb,ts:Date.parse(r.created_at)||0});
-const st={sort:'rating',fmt:'mini',sel:{},gA:0,gB:0,confirm:null};
+const st={sort:'rating',fmt:'mini',sel:{},gA:0,gB:0,confirm:null,hv:'pot'};
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
 const pById=id=>players.find(p=>p.id===id);
 const pname=id=>pById(id)?.name||'?';
@@ -386,7 +394,7 @@ $('save').addEventListener('click',async()=>{
     const h=$('hint');h.style.display='none';
     if(st.fmt==='mini'){const s=suggest(date);if(s){st.sel={};s.a.forEach(p=>st.sel[p]='A');s.b.forEach(p=>st.sel[p]='B');
       h.textContent=`Volgende ronde: ${pname(s.out)} eruit, ${pname(s.inn)} erin. De teams staan klaar, pas gerust aan.`;h.style.display='block'}}
-    render();
+    render();load();
   }catch(err){toast('Opslaan mislukt: '+(err?.message||'onbekende fout'));renderForm()}
 });
 
@@ -407,7 +415,39 @@ function renderHist(c){
 }
 $('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-d]');if(!b)return;const id=b.dataset.d;
   if(st.confirm!==id){st.confirm=id;render();setTimeout(()=>{if(st.confirm===id){st.confirm=null;render()}},4000);return}
-  st.confirm=null;try{const {error}=await sb.from('matches').delete().eq('id',id);if(error)throw error;matches=matches.filter(m=>m.id!==id);toast('Verwijderd');render()}catch(err){toast('Verwijderen mislukt')}});
+  st.confirm=null;try{const {error}=await sb.from('matches').delete().eq('id',id);if(error)throw error;matches=matches.filter(m=>m.id!==id);toast('Verwijderd');render();load()}catch(err){toast('Verwijderen mislukt')}});
+
+/* ---------- logboek ---------- */
+const nm=id=>pById(id)?.name||'onbekende speler';
+const mdesc=d=>`${esc(nm(d.a1))} & ${esc(nm(d.a2))} ${d.ga}–${d.gb} ${esc(nm(d.b1))} & ${esc(nm(d.b2))} <span class="mut">(${esc(fmtDate(d.date,{day:'numeric',month:'short'}))})</span>`;
+function renderLog(){
+  if(!logOk){$('log').innerHTML='<div class="empty mut">Het logboek is nog niet ingesteld. Voer logboek.sql uit in Supabase.</div>';return}
+  if(!logs.length){$('log').innerHTML='<div class="empty mut">Nog geen wijzigingen vastgelegd.</div>';return}
+  const live=new Set(matches.map(m=>m.id));
+  $('log').innerHTML=logs.map(l=>{
+    const u=(l.actor_email||'').split('@')[0],who=u?esc(u.charAt(0).toUpperCase()+u.slice(1)):'Onbekend';
+    const when=new Date(l.at).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const o=l.old_data,n=l.new_data;let ic='upd',sym='✎',t='',btn='';
+    if(l.tbl==='matches'){
+      if(l.op==='INSERT'){ic='add';sym='+';t=`voerde een potje in: ${mdesc(n)}`}
+      else if(l.op==='DELETE'){ic='del';sym='−';t=`wiste een potje: ${mdesc(o)}`;if(!live.has(o.id))btn=`<button class="rs" data-rs="${esc(l.id)}">Terugzetten</button>`}
+      else t=`wijzigde een potje: ${mdesc(o)} → ${mdesc(n)}`;
+    }else{
+      if(l.op==='INSERT'){ic='add';sym='+';t=`voegde speler <b>${esc(n.name)}</b> toe`}
+      else if(l.op==='DELETE'){ic='del';sym='−';t=`verwijderde speler <b>${esc(o.name)}</b>`}
+      else if(o.name!==n.name)t=`hernoemde <b>${esc(o.name)}</b> naar <b>${esc(n.name)}</b>`;
+      else if(o.active!==n.active)t=`zette <b>${esc(n.name)}</b> op ${n.active?'actief':'inactief'}`;
+      else t=`wijzigde speler <b>${esc(n.name)}</b>`;
+    }
+    return `<div class="le"><span class="ic ${ic}">${sym}</span><div><div class="t"><b>${who}</b> ${t}</div><div class="w">${esc(when)}</div></div>${btn}</div>`}).join('');
+}
+$('histSeg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;st.hv=b.dataset.h;
+  [...$('histSeg').children].forEach(x=>x.classList.toggle('on',x===b));
+  $('hist').style.display=st.hv==='pot'?'':'none';$('logv').style.display=st.hv==='log'?'':'none'});
+$('log').addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(!b)return;
+  const l=logs.find(x=>String(x.id)===b.dataset.rs);if(!l)return;const o=l.old_data;b.disabled=true;
+  try{const {error}=await sb.from('matches').insert({id:o.id,date:o.date,fmt:o.fmt,a1:o.a1,a2:o.a2,b1:o.b1,b2:o.b2,ga:o.ga,gb:o.gb,created_at:o.created_at});
+    if(error)throw error;toast('Potje teruggezet');load()}catch(err){b.disabled=false;toast('Terugzetten mislukt')}});
 
 /* ---------- spelers ---------- */
 function renderPlayers(){
@@ -419,11 +459,11 @@ $('addForm').addEventListener('submit',async e=>{e.preventDefault();const name=$
   if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Die naam bestaat al');return}
   const n=players.reduce((m,p)=>Math.max(m,(p.n??-1)+1),0);
   try{const {data,error}=await sb.from('players').insert({name,active:true,n}).select().single();if(error)throw error;
-    $('newName').value='';if(!pById(data.id))players.push(data);render()}catch(err){toast('Toevoegen mislukt')}});
+    $('newName').value='';if(!pById(data.id))players.push(data);render();load()}catch(err){toast('Toevoegen mislukt')}});
 $('plist').addEventListener('change',async e=>{const i=e.target.closest('[data-r]');if(!i)return;const p=pById(i.dataset.r),name=i.value.trim();
-  if(!p||!name||name===p.name)return;try{const {error}=await sb.from('players').update({name}).eq('id',p.id);if(error)throw error;p.name=name;render();toast('Naam aangepast')}catch(err){toast('Opslaan mislukt')}});
+  if(!p||!name||name===p.name)return;try{const {error}=await sb.from('players').update({name}).eq('id',p.id);if(error)throw error;p.name=name;render();load();toast('Naam aangepast')}catch(err){toast('Opslaan mislukt')}});
 $('plist').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const p=pById(b.dataset.t);if(!p)return;
-  try{const active=p.active===false;const {error}=await sb.from('players').update({active}).eq('id',p.id);if(error)throw error;p.active=active;render()}catch(err){toast('Opslaan mislukt')}});
+  try{const active=p.active===false;const {error}=await sb.from('players').update({active}).eq('id',p.id);if(error)throw error;p.active=active;render();load()}catch(err){toast('Opslaan mislukt')}});
 
 /* ---------- routing + boot ---------- */
 const VIEWS=['stand','invoeren','historie','spelers','uitleg'];
@@ -433,7 +473,7 @@ function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sl
   window.scrollTo(0,0);
   if(v==='stand'&&lastC)requestAnimationFrame(()=>drawChart(lastC))}
 window.addEventListener('hashchange',route);
-function render(){const c=compute();renderStand(c);renderForm();renderHist(c);renderPlayers();}
+function render(){const c=compute();renderStand(c);renderForm();renderHist(c);renderPlayers();renderLog();}
 $('fDate').value=today();route();render();
 
 const conn=t=>$('connTxt').textContent=t;
@@ -441,7 +481,9 @@ async function load(){
   if(!db)return;
   try{const [p,m]=await Promise.all([sb.from('players').select('*'),sb.from('matches').select('*')]);
     if(p.error||m.error)throw (p.error||m.error);
-    players=p.data;matches=m.data.map(fromRow);render();
+    players=p.data;matches=m.data.map(fromRow);
+    const lg=await sb.from('audit_log').select('*').order('at',{ascending:false}).limit(200);
+    logOk=!lg.error;logs=lg.data||[];render();
   }catch(err){conn('Fout bij laden')}
 }
 let chan=null,lt=null;
