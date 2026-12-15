@@ -140,9 +140,13 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut)}
 .slot.e .av{background:transparent;border:2px dashed currentColor;box-shadow:none}
 .half .sc{font:800 56px "Barlow Condensed",sans-serif;line-height:1;margin-top:auto;display:flex;align-items:center;gap:8px}
 .half.B .sc{justify-content:flex-end}
-.stp{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.25);font:700 20px Inter,sans-serif;cursor:pointer;display:none;color:inherit}
-.half.B .stp{background:rgba(0,0,0,.08)}
-.set .stp{display:inline-grid;place-items:center}
+.nrow{display:grid;grid-template-columns:52px repeat(8,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:8px}
+.nrow .tl{font-size:13px;font-weight:700}
+.nb{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 22px "Barlow Condensed",sans-serif;cursor:pointer;padding:0}
+.nb.on.A{background:var(--court);border-color:var(--court);color:#fff}
+.nb.on.B{background:var(--ball);border-color:#b5cc1f;color:#24330a}
+.lnk{background:none;border:0;color:var(--court);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0;margin-left:auto}
+.plh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:4px 14px 4px 5px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
 .chip .av{width:34px;height:34px;font-size:13px}
@@ -161,13 +165,14 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut)}
   <div class="row"><div><label class="lbl" for="fDate">Datum</label><input type="date" id="fDate"></div>
     <div><span class="lbl">Vorm</span><div class="seg" id="fmtSeg" style="margin-top:4px"><button data-f="mini" class="on">Tot 2</button><button data-f="set">Set</button></div></div></div>
   <div class="court" id="court">
-    <div class="half A"><div class="tn">Team blauw</div><div id="tA"></div><div class="sc"><button class="stp" data-st="A-" aria-label="Min">−</button><span id="sA">0</span><button class="stp" data-st="A+" aria-label="Plus">+</button></div></div>
+    <div class="half A"><div class="tn">Team blauw</div><div id="tA"></div><div class="sc"><span id="sA">0</span></div></div>
     <div class="net"></div>
-    <div class="half B"><div class="tn" style="text-align:right">Team geel</div><div id="tB"></div><div class="sc"><button class="stp" data-st="B-" aria-label="Min">−</button><span id="sB">0</span><button class="stp" data-st="B+" aria-label="Plus">+</button></div></div>
+    <div class="half B"><div class="tn" style="text-align:right">Team geel</div><div id="tB"></div><div class="sc"><span id="sB">0</span></div></div>
   </div>
-  <span class="lbl" style="margin-bottom:8px">Spelers <span class="mut" style="font-weight:400">· tik: blauw → geel → uit</span></span>
+  <div class="plh"><span class="lbl">Spelers <span class="mut" style="font-weight:400">· tik: blauw → geel → uit</span></span><button class="lnk" id="clr">Leegmaken</button></div>
   <div class="chips" id="chips"></div>
   <div id="scoreMini" style="margin-top:18px"><span class="lbl" style="margin-bottom:8px">Uitslag</span><div class="pills" id="quick"></div></div>
+  <div id="scoreSet" style="margin-top:18px;display:none"><span class="lbl" style="margin-bottom:8px">Games in de set</span><div id="nums"></div></div>
   <div class="savebar"><button class="btn pri" id="save" disabled>Opslaan</button><span class="mut small" id="saveWhy"></span></div>
   <div class="hint" id="hint"></div>
 </div></section>
@@ -352,7 +357,8 @@ function renderForm(){
   $('tA').innerHTML=slots(A);$('tB').innerHTML=slots(B);
   $('sA').textContent=st.gA;$('sB').textContent=st.gB;
   $('court').classList.toggle('set',st.fmt==='set');
-  $('scoreMini').style.display=st.fmt==='mini'?'':'none';
+  $('scoreMini').style.display=st.fmt==='mini'?'':'none';$('scoreSet').style.display=st.fmt==='set'?'':'none';
+  $('nums').innerHTML=[['A','Blauw','gA'],['B','Geel','gB']].map(([t,l,k])=>`<div class="nrow"><span class="tl">${l}</span>${[0,1,2,3,4,5,6,7].map(v=>`<button class="nb ${t} ${st[k]===v?'on':''}" data-n="${k}-${v}">${v}</button>`).join('')}</div>`).join('');
   $('quick').innerHTML=[[2,0],[2,1],[1,2],[0,2]].map(([a,b])=>`<button class="pill ${st.gA===a&&st.gB===b?'on':''}" data-q="${a}-${b}">${a}–${b}</button>`).join('');
   let why='';if(A.length!==2||B.length!==2)why='Kies 2 spelers per team';else if(st.gA+st.gB===0)why='Vul de uitslag in';else if(!db)why='Niet verbonden';
   $('save').disabled=!!why;$('saveWhy').textContent=why;
@@ -362,8 +368,8 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(
   for(let k=0;k<3;k++){i=(i+1)%3;const t=order[i];if(!t||team(t).length<2){if(t)st.sel[id]=t;else delete st.sel[id];break}}
   renderForm()});
 $('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;[st.gA,st.gB]=b.dataset.q.split('-').map(Number);renderForm()});
-$('court').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const t=b.dataset.st[0],op=b.dataset.st[1];
-  const k='g'+t;st[k]=Math.max(0,Math.min(7,st[k]+(op==='+'?1:-1)));renderForm()});
+$('nums').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const [k,v]=b.dataset.n.split('-');st[k]=+v;renderForm()});
+$('clr').addEventListener('click',()=>{st.sel={};st.gA=st.gB=0;$('hint').style.display='none';renderForm()});
 $('fmtSeg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;st.fmt=b.dataset.f;st.gA=st.gB=0;
   [...$('fmtSeg').children].forEach(x=>x.classList.toggle('on',x===b));renderForm()});
 $('sortSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sort=b.dataset.s;
@@ -384,6 +390,15 @@ function suggest(date){
   opts.sort((x,y)=>tog(...x[0])+tog(...x[1])-tog(...y[0])-tog(...y[1])||Math.random()-.5);
   return {out,inn:waiting[0],a:opts[0][0],b:opts[0][1]};
 }
+function suggestSet(date){
+  const ms=matches.filter(m=>m.date===date&&m.fmt==='set').sort((a,b)=>(a.ts||0)-(b.ts||0));
+  if(!ms.length)return null;const last=ms[ms.length-1],f=[...last.a,...last.b];
+  const tog=(p,q)=>ms.filter(m=>(m.a.includes(p)&&m.a.includes(q))||(m.b.includes(p)&&m.b.includes(q))).length;
+  const key=x=>x.map(t=>[...t].sort().join('|')).sort().join('/');const cur=key([last.a,last.b]);
+  const opts=[[[f[0],f[1]],[f[2],f[3]]],[[f[0],f[2]],[f[1],f[3]]],[[f[0],f[3]],[f[1],f[2]]]].filter(o=>key(o)!==cur);
+  opts.sort((x,y)=>tog(...x[0])+tog(...x[1])-tog(...y[0])-tog(...y[1])||Math.random()-.5);
+  return {a:opts[0][0],b:opts[0][1]};
+}
 $('save').addEventListener('click',async()=>{
   const A=team('A'),B=team('B');const date=$('fDate').value||today();
   $('save').disabled=true;
@@ -394,6 +409,8 @@ $('save').addEventListener('click',async()=>{
     const h=$('hint');h.style.display='none';
     if(st.fmt==='mini'){const s=suggest(date);if(s){st.sel={};s.a.forEach(p=>st.sel[p]='A');s.b.forEach(p=>st.sel[p]='B');
       h.textContent=`Volgende ronde: ${pname(s.out)} eruit, ${pname(s.inn)} erin. De teams staan klaar, pas gerust aan.`;h.style.display='block'}}
+    else{const s=suggestSet(date);if(s){st.sel={};s.a.forEach(p=>st.sel[p]='A');s.b.forEach(p=>st.sel[p]='B');
+      h.textContent=`Nieuwe duo's voor de volgende set: ${pname(s.a[0])} & ${pname(s.a[1])} tegen ${pname(s.b[0])} & ${pname(s.b[1])}. Pas gerust aan.`;h.style.display='block'}}
     render();load();
   }catch(err){toast('Opslaan mislukt: '+(err?.message||'onbekende fout'));renderForm()}
 });
